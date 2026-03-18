@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shivamm</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Syne:wght@800&family=DM+Sans:wght@400;500&display=swap');
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    background: #03040a;
+    color: white;
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    overflow: hidden;
+  }
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image:
+      linear-gradient(rgba(0,245,160,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,245,160,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+  @keyframes fadeUp { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+  @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
+  @keyframes pulse { 0%,100%{opacity:0.5;transform:scale(1)} 50%{opacity:1;transform:scale(1.1)} }
+
+  .orb {
+    position: fixed; border-radius: 50%; filter: blur(80px); pointer-events: none;
+  }
+  .orb1 { width:400px;height:400px;background:rgba(0,245,160,0.07);top:-100px;right:-100px; }
+  .orb2 { width:300px;height:300px;background:rgba(0,217,245,0.05);bottom:50px;left:-100px; }
+
+  .content { position: relative; z-index: 1; padding: 24px; }
+
+  .emoji {
+    font-size: 64px;
+    animation: float 3s ease-in-out infinite;
+    display: block; margin-bottom: 24px;
+  }
+  h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(32px, 8vw, 72px);
+    font-weight: 800;
+    letter-spacing: -2px;
+    background: linear-gradient(135deg, #00f5a0, #00d9f5);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: fadeUp 0.6s ease-out;
+    margin-bottom: 16px;
+  }
+  p {
+    font-size: clamp(16px, 3vw, 22px);
+    color: rgba(255,255,255,0.5);
+    animation: fadeUp 0.6s 0.15s ease-out both;
+    margin-bottom: 12px;
+  }
+  .luv {
+    font-size: clamp(14px, 2.5vw, 18px);
+    color: rgba(255,255,255,0.25);
+    animation: fadeUp 0.6s 0.3s ease-out both;
+    margin-top: 32px;
+  }
+  .luv span {
+    background: linear-gradient(135deg, #00f5a0, #00d9f5);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-weight: 700;
+  }
+  .dot {
+    display: inline-block;
+    width: 8px; height: 8px; border-radius: 50%;
+    background: #00f5a0;
+    animation: pulse 2s infinite;
+    margin-right: 6px;
+    vertical-align: middle;
+  }
+</style>
+</head>
+<body>
+<div class="orb orb1"></div>
+<div class="orb orb2"></div>
+<div class="content">
+  <span class="emoji">👋</span>
+  <h1>Testing the Website</h1>
+  <p><span class="dot"></span> Everything is working fine!</p>
+  <p>Thanks for visiting!</p>
+  <div class="luv">Luv from <span>Shivamm</span> 🔥</div>
+</div>
+</body>
+</html>
